@@ -59,3 +59,13 @@
 - Windows (Win64)
 - Plugin `Niagara` habilitado (definido no `VoxAnim.uplugin`)
 - Projeto em C++
+
+## Licença
+
+Distribuído sob a licença **MIT**. Veja [LICENSE](LICENSE).
+
+## Créditos e avisos
+
+- Inspirado no [PaperZD](https://github.com/heavybullets/PaperZD), de heavybullets / Critical Failure Studio, distribuído sob a licença MIT.
+- Este projeto é independente e **não é afiliado à Critical Failure Studio**.
+- Avisos completos de terceiros em [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt).

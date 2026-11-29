@@ -1,4 +1,5 @@
-// Copyright 2026 Critical Failure Studio Ltd. All rights reserved.
+// Copyright (c) 2026 VoxAnim contributors. Licensed under the MIT License.
+// See THIRD_PARTY_NOTICES.txt for third-party attributions.
 
 #include "VoxParser.h"
 #include "Misc/FileHelper.h"
@@ -113,9 +114,16 @@ FVoxelFileData FVoxParser::LoadVoxData(const TArray<uint8>& FileData)
 	return Result;
 }
 
-bool FVoxParser::ParseChunk(FParserContext& Context, FVoxelFileData& OutData)
+bool FVoxParser::ParseChunk(FParserContext& Context, FVoxelFileData& OutData, int32 Depth)
 {
 	if (Context.Remaining() < 12)
+	{
+		return false;
+	}
+
+	// Bound recursion so a malicious file with deeply nested chunks cannot
+	// overflow the stack during import.
+	if (Depth > 64)
 	{
 		return false;
 	}
@@ -226,7 +234,7 @@ bool FVoxParser::ParseChunk(FParserContext& Context, FVoxelFileData& OutData)
 			while (Context.Current < ChildrenEnd)
 			{
 				const uint8* Before = Context.Current;
-				if (!ParseChunk(Context, OutData))
+				if (!ParseChunk(Context, OutData, Depth + 1))
 				{
 					break;
 				}

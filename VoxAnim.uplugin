@@ -5,6 +5,9 @@
 	"FriendlyName": "VoxelAnim",
 	"Description": "Import, preview, edit and play MagicaVoxel animation sequences",
 	"Category": "Animation",
+	"CreatedBy": "VoxAnim contributors",
+	"CreatedByURL": "https://github.com/kack-kun/voxAnim",
+	"SupportURL": "https://github.com/kack-kun/voxAnim/issues",
 	"Icon": "Resources/Icon128Vox.png",
 	"Plugins": [
 		{
