@@ -4,6 +4,9 @@
 
 > *Import, preview, edit and play MagicaVoxel animation sequences.*
 
+![play vox](Screenshots/1.png)
+![play vox](Screenshots/2.png)
+
 ## Status
 
 - **Versão:** 1.0.0
